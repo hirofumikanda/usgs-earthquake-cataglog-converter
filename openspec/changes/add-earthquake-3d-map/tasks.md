@@ -1,10 +1,10 @@
 ## 1. 変換スクリプト（CSV → GeoJSON）  — GitHub Issue #1
 
-- [ ] 1.1 `scripts/convert.py` を追加: `data/earthquake.csv` を `csv.DictReader` で読み、既定出力を `viewer/public/earthquake.geojson` とし、両パスを argv で上書き可能にする。
-- [ ] 1.2 各 feature を構築: `Point` ジオメトリ `[float(longitude), float(latitude), -float(depth) * 1000]`、プロパティ `place`（str）、`time`（str、無加工）、`depth`（float km）、`mag`（float）、加えて `id` と `magType`。
-- [ ] 1.3 `latitude` / `longitude` / `depth` のパースに失敗した行はスキップ: `row N skipped: <reason>` を stderr に警告して続行、終了コード 0。
-- [ ] 1.4 サマリ `converted <rows> rows -> <features> features` を stdout に出す。GeoJSON は `ensure_ascii=False` で書き出す。
-- [ ] 1.5 コミット済みの CSV で実行し、135 feature、妥当な JSON、座標順 `[lon, lat, -depth_m]`、必須プロパティがスペック通り JSON 数値／文字列であることを確認する。
+- [x] 1.1 `scripts/convert.py` を追加: `data/earthquake.csv` を `csv.DictReader` で読み、既定出力を `viewer/public/earthquake.geojson` とし、両パスを argv で上書き可能にする。
+- [x] 1.2 各 feature を構築: `Point` ジオメトリ `[float(longitude), float(latitude), -float(depth) * 1000]`、プロパティ `place`（str）、`time`（str、無加工）、`depth`（float km）、`mag`（float）、加えて `id` と `magType`。
+- [x] 1.3 `latitude` / `longitude` / `depth` のパースに失敗した行はスキップ: `row N skipped: <reason>` を stderr に警告して続行、終了コード 0。
+- [x] 1.4 サマリ `converted <rows> rows -> <features> features` を stdout に出す。GeoJSON は `ensure_ascii=False` で書き出す。
+- [x] 1.5 コミット済みの CSV で実行し、135 feature、妥当な JSON、座標順 `[lon, lat, -depth_m]`、必須プロパティがスペック通り JSON 数値／文字列であることを確認する。
 
 ## 2. ベクタタイル生成（GeoJSON → PMTiles）  — GitHub Issue #2
 
